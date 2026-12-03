@@ -1528,16 +1528,21 @@ button:disabled {
   .pdf-file-viewer {
     align-items: flex-start;
     justify-content: stretch;
+    width: 100%;
     height: calc(100dvh - 180px);
     min-height: calc(100dvh - 180px);
+    margin: 0;
     overflow: auto;
-    padding: 12px 16px 20px;
+    padding: 0;
   }
 
   .pdf-file-frame {
     width: 100%;
+    max-width: none;
     height: calc(100dvh - 200px);
     min-height: calc(100dvh - 200px);
+    margin: 0;
+    box-shadow: none;
   }
 }
 
