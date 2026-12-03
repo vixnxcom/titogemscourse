@@ -1025,7 +1025,7 @@ button:disabled {
   min-width: 0;
   padding: 12px 14px;
   border: 1px solid #e4decd;
-  border-radius: 8px;
+  border-radius: 0;
   background: #fff;
   box-shadow: 0 6px 18px rgba(34, 39, 31, 0.06);
 }
@@ -1066,7 +1066,7 @@ button:disabled {
   gap: 8px;
   padding: 8px;
   border: 1px solid #e4decd;
-  border-radius: 8px;
+  border-radius: 0;
   background: #fff;
   box-shadow: 0 6px 18px rgba(34, 39, 31, 0.06);
 }
@@ -1176,7 +1176,7 @@ button:disabled {
   min-width: 0;
   padding: 12px 14px;
   border: 1px solid #e4decd;
-  border-radius: 8px;
+  border-radius: 0;
   background: #fff;
   box-shadow: 0 6px 18px rgba(34, 39, 31, 0.06);
 }
@@ -1229,7 +1229,7 @@ button:disabled {
   gap: 8px;
   padding: 8px;
   border: 1px solid #e4decd;
-  border-radius: 8px;
+  border-radius: 0;
   background: #fff;
   box-shadow: 0 6px 18px rgba(34, 39, 31, 0.06);
 }
