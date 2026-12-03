@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { AlertCircle } from "lucide-react";
 import AuthPanel from "./components/AuthPanel";
 import CourseDashboard from "./components/CourseDashboard";
@@ -13,6 +13,7 @@ import { useStudentProfile } from "./hooks/useStudentProfile";
 import { useSupabaseSession } from "./hooks/useSupabaseSession";
 import { supabase } from "./lib/supabase";
 
+const PdfPresentation = lazy(() => import("./components/PdfPresentation"));
 const WELCOME_SEEN_KEY = "titogems-welcome-seen";
 
 async function getFunctionErrorMessage(error, fallback) {
@@ -39,6 +40,7 @@ export default function App() {
   const [quizNeedsRefresh, setQuizNeedsRefresh] = useState(false);
   const [showWelcome, setShowWelcome] = useState(false);
   const [activeActivityWeek, setActiveActivityWeek] = useState(null);
+  const [activeMaterial, setActiveMaterial] = useState(null);
 
   useEffect(() => {
     if (!auth.user || course.demoMode) {
@@ -77,8 +79,6 @@ export default function App() {
       return;
     }
 
-    const pdfTab = material.type === "pdf" ? window.open("about:blank", "_blank") : null;
-
     const { data, error } = await supabase.functions.invoke("get-material-url", {
       body: {
         materialId: material.id,
@@ -86,20 +86,17 @@ export default function App() {
     });
 
     if (error) {
-      pdfTab?.close();
       const message = await getFunctionErrorMessage(error, "Could not open material.");
       setNotice(message);
       return;
     }
 
     if (data?.error) {
-      pdfTab?.close();
       setNotice(data.error);
       return;
     }
 
     if (!data?.url) {
-      pdfTab?.close();
       setNotice("This material link is not configured yet.");
       return;
     }
@@ -109,11 +106,12 @@ export default function App() {
     }
 
     if (material.type === "pdf" || data.kind === "pdf") {
-      if (pdfTab && !pdfTab.closed) {
-        pdfTab.location.href = data.url;
-      } else {
-        window.location.assign(data.url);
-      }
+      setActiveMaterial({
+        week,
+        material,
+        url: data.url,
+        allowDownload: Boolean(data.allowDownload),
+      });
       return;
     }
 
@@ -150,6 +148,10 @@ export default function App() {
     setActiveActivityWeek(null);
   }
 
+  function closeMaterial() {
+    setActiveMaterial(null);
+  }
+
   if (auth.loading || course.loading) {
     return (
       <div className="app-shell centered portal-shell">
@@ -167,12 +169,19 @@ export default function App() {
       activityWeek &&
       (course.demoMode || course.enrollment)
   );
+  const showPdfScreen = Boolean(
+    !showAuth &&
+      activeMaterial &&
+      (course.demoMode || course.enrollment)
+  );
   const shellClassName = showAuth
     ? "app-shell welcome-shell bg-welcome"
     : showWelcomeScreen
       ? "app-shell portal-shell journey-shell"
       : showActivityScreen
         ? "app-shell portal-shell activity-shell"
+      : showPdfScreen
+        ? "app-shell portal-shell pdf-shell"
       : "app-shell portal-shell";
 
   return (
@@ -202,6 +211,16 @@ export default function App() {
           activity={courseActivities[activityWeek.weekNumber]}
           onBack={closeActivity}
         />
+      ) : showPdfScreen ? (
+        <Suspense fallback={<div className="pdf-presentation-message">Preparing your lesson...</div>}>
+          <PdfPresentation
+            week={activeMaterial.week}
+            material={activeMaterial.material}
+            url={activeMaterial.url}
+            allowDownload={activeMaterial.allowDownload}
+            onClose={closeMaterial}
+          />
+        </Suspense>
       ) : (
         <>
           {showAuth ? (
