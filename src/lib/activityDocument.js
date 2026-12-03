@@ -10,14 +10,14 @@ function escapeHtml(value) {
 
 function answerBoxHtml() {
   return `
-    <div contenteditable="true" style="min-height: 100px; margin: 8px 0 3px; padding: 10px; border: 1px solid #9eaea2; background: #fff;"></div>
-    <p style="margin: 0 0 12px; color: #60716a; font: 12px Arial, sans-serif;">Maximum 300 words</p>
+    <div contenteditable="true" style="min-height: 100px; margin: 8px 0 3px; padding: 15px 16px; border: 1px solid #aab0b5; border-radius: 12px; color: #17211d; background: #fff; font: 16px/1.45 Arial, sans-serif;"></div>
+    <p style="margin: 0 0 12px; color: #60716a; font: 12px Arial, sans-serif;">Minimum 300 words · Maximum 1,000 words</p>
   `;
 }
 
 function renderSection(section) {
   const items = section.items?.length
-    ? `<ul>${section.items.map((item) => `<li>${escapeHtml(item)}${section.answerItems ? answerBoxHtml() : ""}</li>`).join("")}</ul>`
+    ? `<ul>${section.items.map((item) => `<li>${escapeHtml(item)}${answerBoxHtml()}</li>`).join("")}</ul>`
     : "";
   const prompts = section.prompts?.length
     ? `<ol>${section.prompts.map((prompt) => `<li>${escapeHtml(prompt)}${answerBoxHtml()}</li>`).join("")}</ol>`
@@ -33,8 +33,11 @@ function renderSection(section) {
   const submission = section.submission
     ? `<p class="submission"><strong>${escapeHtml(section.submission)}</strong></p>`
     : "";
+  const generalResponse = !section.items?.length && !section.prompts?.length && !section.reflection
+    ? answerBoxHtml()
+    : "";
 
-  return `<section><h2>${escapeHtml(section.title)}</h2>${intro}${items}${prompts}${example}${reflection}${note}${submission}</section>`;
+  return `<section><h2>${escapeHtml(section.title)}</h2>${intro}${items}${prompts}${example}${reflection}${generalResponse}${note}${submission}</section>`;
 }
 
 export function buildActivityDocumentHtml(week, activity) {

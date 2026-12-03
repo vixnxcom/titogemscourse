@@ -6,6 +6,8 @@ import { getCourseProgress, getWeekAccess } from "../lib/access";
 import { getCourseGrade, getCumulativeScore } from "../lib/quizScoring";
 import WeekCard from "./WeekCard";
 
+const dashboardSlides = Array.from({ length: 7 }, (_, index) => `/slide${index + 1}.jpg`);
+
 export default function CourseDashboard({
   user,
   profile,
@@ -29,6 +31,7 @@ export default function CourseDashboard({
   const cumulativeScore = getCumulativeScore(attempts, courseWeeks);
   const [fullName, setFullName] = useState(profile?.full_name || "");
   const [editingName, setEditingName] = useState(!profile?.full_name);
+  const [activeSlide, setActiveSlide] = useState(0);
   const openWeeks = courseWeeks.filter(
     (week) => getWeekAccess(week, enrollment, attempts, activitySubmissions).unlocked
   );
@@ -37,6 +40,14 @@ export default function CourseDashboard({
     setFullName(profile?.full_name || "");
     setEditingName(!profile?.full_name);
   }, [profile?.full_name]);
+
+  useEffect(() => {
+    const slideTimer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % dashboardSlides.length);
+    }, 6000);
+
+    return () => window.clearInterval(slideTimer);
+  }, []);
 
   async function saveStudentName(event) {
     event.preventDefault();
@@ -60,8 +71,20 @@ export default function CourseDashboard({
   return (
     <main className="dashboard-shell ">
       <section className="course-header">
-        <div className="course-cover">
-          <img src="/course-cover.png" alt="" />
+        <div
+          className="course-cover"
+          role="img"
+          aria-label={`Course visual ${activeSlide + 1} of ${dashboardSlides.length}`}
+        >
+          {dashboardSlides.map((slide, index) => (
+            <img
+              key={slide}
+              className={index === activeSlide ? "course-cover-slide is-active" : "course-cover-slide"}
+              src={slide}
+              alt=""
+              aria-hidden="true"
+            />
+          ))}
         </div>
         <div className="course-summary">
           <p className="eyebrow">{demoMode ? "Demo mode" : "Student portal"}</p>

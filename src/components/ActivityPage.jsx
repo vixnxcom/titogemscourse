@@ -33,27 +33,30 @@ export default function ActivityPage({ week, activity, onBack }) {
           </div>
         </div>
         <div className="activity-page-actions">
-          <button type="button" className="secondary-button" onClick={downloadDocument}>
+          <button type="button" className="secondary-button activity-download-button" onClick={downloadDocument}>
             <Download size={17} aria-hidden="true" />
             Download activity document
           </button>
-          <button className="icon-button" type="button" onClick={onBack} title="Close activity">
+          <button className="icon-button activity-close-button" type="button" onClick={onBack} title="Close activity">
             <X size={20} aria-hidden="true" />
+            <span>Close</span>
           </button>
         </div>
       </header>
 
       <article className="activity-document">
-        <p className="document-type-label activity-label">
-          <span className="activity-type-icon" aria-hidden="true">
-            <BookOpen size={18} />
-          </span>
-          <span>Activity · Week {week.weekNumber}</span>
-        </p>
-        <h1 id="activity-page-title">{activity.title}</h1>
+        <div className="activity-document-hero">
+          <p className="document-type-label activity-label">
+            <span className="activity-type-icon" aria-hidden="true">
+              <BookOpen size={18} />
+            </span>
+            <span>Activity · Week {week.weekNumber}</span>
+          </p>
+          <h1 id="activity-page-title">{activity.title}</h1>
+        </div>
         <ActivityInstructions activity={activity} />
         <p className="activity-page-note">
-          Each response box accepts a maximum of 300 words. Complete the activity outside the platform, then return to the dashboard to upload your document.
+          Each response box should contain a minimum of 300 and a maximum of 1,000 words. Complete the activity outside the platform, then return to the dashboard to upload your document.
         </p>
       </article>
     </main>
