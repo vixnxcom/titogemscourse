@@ -1,4 +1,4 @@
-const MAX_ACTIVITY_WORDS = 300;
+const MAX_ACTIVITY_WORDS = 1000;
 
 function trimToWordLimit(element) {
   const words = element.innerText.trim().split(/\s+/).filter(Boolean);
@@ -24,7 +24,7 @@ function AnswerBox({ label }) {
         aria-label={label}
         onInput={(event) => trimToWordLimit(event.currentTarget)}
       />
-      <small className="activity-answer-limit">Maximum 300 words</small>
+      <small className="activity-answer-limit">Minimum 300 words · Maximum 1,000 words</small>
     </>
   );
 }
@@ -41,7 +41,7 @@ export default function ActivityInstructions({ activity }) {
               {section.items.map((item) => (
                 <li key={item}>
                   {item}
-                  {section.answerItems ? <AnswerBox label={item} /> : null}
+                  <AnswerBox label={item} />
                 </li>
               ))}
             </ul>
@@ -62,6 +62,9 @@ export default function ActivityInstructions({ activity }) {
               <p><strong>Reflection:</strong> {section.reflection}</p>
               <AnswerBox label="Reflection response" />
             </>
+          ) : null}
+          {!section.items && !section.prompts && !section.reflection ? (
+            <AnswerBox label={`${section.title} response`} />
           ) : null}
           {section.note ? <p className="activity-note">{section.note}</p> : null}
           {section.submission ? <p className="activity-submission-note">{section.submission}</p> : null}

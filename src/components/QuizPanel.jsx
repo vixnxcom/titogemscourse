@@ -184,14 +184,16 @@ export default function QuizPanel({
 
         <div className="quiz-modal">
 
-        <div className="quiz-document-heading">
-          <p className="document-type-label quiz-label">
-            <span className="quiz-type-icon" aria-hidden="true">
-              <ClipboardCheck size={18} />
-            </span>
-            <span>Quiz · Week {week.weekNumber}</span>
-          </p>
-          <h1>{week.title}</h1>
+        <div className="quiz-document-hero">
+          <div className="quiz-document-heading">
+            <p className="document-type-label quiz-label">
+              <span className="quiz-type-icon" aria-hidden="true">
+                <ClipboardCheck size={18} />
+              </span>
+              <span>Quiz · Week {week.weekNumber}</span>
+            </p>
+            <h1>{week.title}</h1>
+          </div>
         </div>
 
         {!loading && quizAvailable && !result ? (
@@ -210,8 +212,10 @@ export default function QuizPanel({
               {questions.map((question, index) => (
                 <fieldset key={question.id} className="question-block">
                   <legend>
-                    {index + 1}. {question.prompt}
+                    <span className="question-number">{index + 1}</span>
+                    <span>{question.prompt}</span>
                   </legend>
+                  <p className="question-helper">Select one.</p>
                   <div className="option-list">
                     {question.options.map((option, optionIndex) => (
                       <label key={option} className="option-row">

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { AlertCircle } from "lucide-react";
 import AuthPanel from "./components/AuthPanel";
 import CourseDashboard from "./components/CourseDashboard";
@@ -12,6 +12,9 @@ import { useCourseData } from "./hooks/useCourseData";
 import { useStudentProfile } from "./hooks/useStudentProfile";
 import { useSupabaseSession } from "./hooks/useSupabaseSession";
 import { supabase } from "./lib/supabase";
+
+const PdfPresentation = lazy(() => import("./components/PdfPresentation"));
+const WELCOME_SEEN_KEY = "titogems-welcome-seen";
 
 async function getFunctionErrorMessage(error, fallback) {
   const response = error?.context;
@@ -37,9 +40,25 @@ export default function App() {
   const [quizNeedsRefresh, setQuizNeedsRefresh] = useState(false);
   const [showWelcome, setShowWelcome] = useState(false);
   const [activeActivityWeek, setActiveActivityWeek] = useState(null);
+  const [activeMaterial, setActiveMaterial] = useState(null);
 
   useEffect(() => {
-    setShowWelcome(Boolean(auth.user && !course.demoMode));
+    if (!auth.user || course.demoMode) {
+      setShowWelcome(false);
+      return;
+    }
+
+    const welcomeKey = `${WELCOME_SEEN_KEY}:${auth.user.id}`;
+    let seen = false;
+
+    try {
+      seen = sessionStorage.getItem(welcomeKey) === "1";
+      if (!seen) sessionStorage.setItem(welcomeKey, "1");
+    } catch {
+      // Keep the welcome screen working if browser storage is unavailable.
+    }
+
+    setShowWelcome(!seen);
   }, [auth.user?.id, course.demoMode]);
 
   useEffect(() => {
@@ -86,6 +105,16 @@ export default function App() {
       setNotice(data.accessNote || "Opening restricted Google Drive video.");
     }
 
+    if (material.type === "pdf" || data.kind === "pdf") {
+      setActiveMaterial({
+        week,
+        material,
+        url: data.url,
+        allowDownload: Boolean(data.allowDownload),
+      });
+      return;
+    }
+
     window.open(data.url, "_blank", "noopener,noreferrer");
   }
 
@@ -119,6 +148,10 @@ export default function App() {
     setActiveActivityWeek(null);
   }
 
+  function closeMaterial() {
+    setActiveMaterial(null);
+  }
+
   if (auth.loading || course.loading) {
     return (
       <div className="app-shell centered portal-shell">
@@ -136,12 +169,19 @@ export default function App() {
       activityWeek &&
       (course.demoMode || course.enrollment)
   );
+  const showPdfScreen = Boolean(
+    !showAuth &&
+      activeMaterial &&
+      (course.demoMode || course.enrollment)
+  );
   const shellClassName = showAuth
     ? "app-shell welcome-shell bg-welcome"
     : showWelcomeScreen
       ? "app-shell portal-shell journey-shell"
       : showActivityScreen
         ? "app-shell portal-shell activity-shell"
+      : showPdfScreen
+        ? "app-shell portal-shell pdf-shell"
       : "app-shell portal-shell";
 
   return (
@@ -171,6 +211,16 @@ export default function App() {
           activity={courseActivities[activityWeek.weekNumber]}
           onBack={closeActivity}
         />
+      ) : showPdfScreen ? (
+        <Suspense fallback={<div className="pdf-presentation-message">Preparing your lesson...</div>}>
+          <PdfPresentation
+            week={activeMaterial.week}
+            material={activeMaterial.material}
+            url={activeMaterial.url}
+            allowDownload={activeMaterial.allowDownload}
+            onClose={closeMaterial}
+          />
+        </Suspense>
       ) : (
         <>
           {showAuth ? (
