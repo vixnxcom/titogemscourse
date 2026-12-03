@@ -1129,16 +1129,21 @@ button:disabled {
 .pdf-file-viewer {
   display: flex;
   flex: 1 1 auto;
+  align-items: stretch;
   justify-content: center;
   width: 100%;
   min-height: calc(100dvh - 190px);
+  overflow: auto;
   padding: 20px 24px 28px;
   box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
 }
 
 .pdf-file-frame {
   display: block;
+  flex: 1 0 auto;
   width: min(100%, 980px);
+  height: calc(100dvh - 220px);
   min-height: calc(100dvh - 220px);
   border: 0;
   background: #fff;
@@ -1521,11 +1526,17 @@ button:disabled {
   }
 
   .pdf-file-viewer {
+    align-items: flex-start;
+    justify-content: stretch;
+    height: calc(100dvh - 180px);
     min-height: calc(100dvh - 180px);
+    overflow: auto;
     padding: 12px 16px 20px;
   }
 
   .pdf-file-frame {
+    width: 100%;
+    height: calc(100dvh - 200px);
     min-height: calc(100dvh - 200px);
   }
 }
