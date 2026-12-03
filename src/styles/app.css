@@ -992,12 +992,10 @@ button:disabled {
 .pdf-presentation {
   display: flex;
   flex-direction: column;
-  height: 100dvh;
   min-height: 100vh;
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
-  overflow-y: hidden;
   background: #f2f4f1;
 }
 
@@ -1128,178 +1126,23 @@ button:disabled {
   color: #773b2a;
 }
 
-.lyric-presentation {
+.pdf-file-viewer {
   display: flex;
-  flex-direction: column;
-  gap: 18px;
-  height: 100%;
-  width: min(100%, 940px);
-  max-width: 100%;
-  min-width: 0;
-}
-
-.lyric-lesson-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
   flex: 1 1 auto;
-  height: auto;
-  width: 100%;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  padding: 56px clamp(28px, 7vw, 84px);
-  border-radius: 8px;
-  color: #fff;
-  background: #02013a;
-  box-shadow: 0 16px 34px rgba(2, 1, 58, 0.22);
-}
-
-.lyric-lesson-meta {
-  display: flex;
-  min-width: 0;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px;
-  color: #a2ff9d;
-  font-size: 0.78rem;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.lyric-lesson-counter {
-  margin: auto 0 4px;
-  padding-top: 12px;
-  color: #bfc9ff;
-  font-size: 0.85rem;
-  font-weight: 800;
-}
-
-.lyric-text {
-  margin-top: 18px;
-  min-width: 0;
-  max-width: 780px;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-  color: #fff;
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.45;
-  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.32);
-}
-
-.lyric-word {
-  transition: color 140ms ease, text-shadow 140ms ease;
-}
-
-.lyric-word.is-active {
-  color: #a2ff9d;
-  text-shadow: 0 0 12px rgba(162, 255, 157, 0.5);
-}
-
-.lyric-voice-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 42px;
-  color: #d8e1ff;
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.lyric-controls {
-  width: 100%;
-  flex: 0 0 auto;
-  min-width: 0;
-  padding: 16px;
-  border: 1px solid #dfe7dc;
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 8px 20px rgba(26, 37, 31, 0.08);
-}
-
-.lyric-control-row {
-  display: flex;
-  width: 100%;
-  min-width: 0;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: center;
-  gap: 10px;
+  width: 100%;
+  min-height: calc(100dvh - 190px);
+  padding: 20px 24px 28px;
+  box-sizing: border-box;
 }
 
-.pdf-progress-track {
-  height: 6px;
-  margin: 10px 0 14px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: #e7eee8;
-}
-
-.pdf-progress-track span {
+.pdf-file-frame {
   display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: #0f5f4d;
-  transition: width 180ms ease;
-}
-
-.pdf-control-button,
-.pdf-play-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 40px;
-  padding: 0 12px;
-  border: 1px solid #b8daba;
-  border-radius: 8px;
-  color: #0f5f4d;
-  background: #eef8f0;
-  font-size: 0.82rem;
-  font-weight: 800;
-}
-
-.pdf-control-button:hover:not(:disabled),
-.pdf-play-button:hover:not(:disabled) {
-  border-color: #0f5f4d;
-  background: #dff3ec;
-}
-
-.pdf-control-button:disabled {
-  opacity: 0.48;
-}
-
-.pdf-play-button {
-  color: #fff;
-  border-color: #0f5f4d;
-  background: #0f5f4d;
-  box-shadow: 0 5px 12px rgba(15, 95, 77, 0.2);
-}
-
-.pdf-speed-control {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 40px;
-  min-width: 0;
-  max-width: 100%;
-  color: #60716a;
-  font-size: 0.8rem;
-  font-weight: 800;
-}
-
-.pdf-speed-control select {
-  min-width: 0;
-  max-width: 100%;
-  min-height: 36px;
-  padding: 0 8px;
-  border: 1px solid #d8d4c7;
-  border-radius: 6px;
-  color: #33413b;
+  width: min(100%, 980px);
+  min-height: calc(100dvh - 220px);
+  border: 0;
   background: #fff;
-  font: inherit;
+  box-shadow: 0 8px 24px rgba(26, 37, 31, 0.14);
 }
 
 .activity-page {
@@ -1677,61 +1520,13 @@ button:disabled {
     margin: 0;
   }
 
-  .pdf-presentation-stage {
-    min-height: 0;
-    padding: 2px 12px 10px;
+  .pdf-file-viewer {
+    min-height: calc(100dvh - 180px);
+    padding: 12px 16px 20px;
   }
 
-  .lyric-lesson-card {
-    padding: 12px 16px;
-  }
-
-  .lyric-lesson-meta {
-    font-size: 0.7rem;
-  }
-
-  .lyric-text {
-    margin-top: 12px;
-    font-size: 1.35rem;
-    line-height: 1.35;
-  }
-
-  .lyric-voice-status {
-    margin-top: 10px;
-  }
-
-  .lyric-controls {
-    padding: 8px;
-  }
-
-  .lyric-presentation {
-    gap: 10px;
-  }
-
-  .lyric-lesson-counter {
-    margin: auto 0 3px;
-    padding-top: 10px;
-  }
-
-  .pdf-progress-track {
-    margin: 5px 0 8px;
-  }
-
-  .pdf-control-button,
-  .pdf-play-button {
-    min-height: 34px;
-    padding-inline: 8px;
-    font-size: 0.72rem;
-  }
-
-  .pdf-speed-control {
-    min-height: 34px;
-    font-size: 0.72rem;
-  }
-
-  .pdf-speed-control select {
-    min-height: 32px;
-    padding-inline: 6px;
+  .pdf-file-frame {
+    min-height: calc(100dvh - 200px);
   }
 }
 
