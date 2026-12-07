@@ -125,12 +125,14 @@ export default function ActivitySubmission({
 
   return (
     <section className="activity-panel" aria-labelledby={`activity-title-${week.weekNumber}`}>
-      <div className="activity-card-media">
-        <img
-          src="/activity-card-thumbnail.jpg"
-          alt="Writing, reading, and creative work materials"
-        />
-      </div>
+      {access.unlocked ? (
+        <div className="activity-card-media">
+          <img
+            src="/activity-card-thumbnail.jpg"
+            alt="Writing, reading, and creative work materials"
+          />
+        </div>
+      ) : null}
 
       <div className="activity-card-body">
         <div className="activity-heading">
@@ -146,6 +148,8 @@ export default function ActivitySubmission({
           <button
             type="button"
             className="activity-instructions-button"
+            disabled={!access.unlocked}
+            title={access.unlocked ? "View activity instructions" : access.reasons.join(", ")}
             onClick={() => onOpenActivity(week)}
           >
             <BookOpen size={17} aria-hidden="true" />

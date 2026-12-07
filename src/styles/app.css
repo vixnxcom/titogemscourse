@@ -736,9 +736,134 @@ button:disabled {
   align-items: start;
 }
 
+.week-pagination {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid #e0dac8;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 7px 18px rgba(26, 37, 31, 0.06);
+}
+
+.week-pagination-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.week-pagination-heading > div {
+  display: grid;
+  gap: 3px;
+}
+
+.week-pagination-heading h2 {
+  margin: 0;
+  color: #17211d;
+  font-size: 1.05rem;
+}
+
+.week-pagination-count {
+  flex: 0 0 auto;
+  color: #60716a;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.week-pagination-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 8px;
+}
+
+.week-pagination-button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 1px 8px;
+  min-width: 0;
+  min-height: 60px;
+  padding: 8px 10px;
+  border: 1px solid #d8d4c7;
+  border-radius: 8px;
+  color: #52635c;
+  background: #f5f6f4;
+  text-align: left;
+}
+
+.week-pagination-button:hover:not(:disabled),
+.week-pagination-button:focus-visible {
+  border-color: #0f5f4d;
+  color: #0f5f4d;
+  background: #f0f8f2;
+  box-shadow: 0 5px 12px rgba(15, 95, 77, 0.14);
+}
+
+.week-pagination-number {
+  grid-row: 1 / -1;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #fff;
+  background: #6f7d75;
+  font-size: 0.9rem;
+  font-weight: 900;
+}
+
+.week-pagination-label {
+  min-width: 0;
+  overflow: hidden;
+  color: #17211d;
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.week-pagination-status {
+  color: #77857d;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.week-pagination-button.is-open .week-pagination-number {
+  background: #0f5f4d;
+}
+
+.week-pagination-button.is-open .week-pagination-status {
+  color: #0f5f4d;
+}
+
+.week-pagination-button.is-locked {
+  border-color: #c5e0c8;
+  background: #eef8f0;
+}
+
+.week-pagination-button.is-locked .week-pagination-number {
+  background: #6a9273;
+}
+
+.week-pagination-button.is-locked .week-pagination-label,
+.week-pagination-button.is-locked .week-pagination-status {
+  color: #5e9468;
+}
+
+.week-pagination-button.is-selected {
+  border-color: #0f5f4d;
+  box-shadow: 0 0 0 2px rgba(15, 95, 77, 0.14);
+}
+
+.week-pagination-button.is-selected .week-pagination-number {
+  box-shadow: 0 0 0 3px rgba(15, 95, 77, 0.16);
+}
+
 .weeks-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 
@@ -2295,6 +2420,20 @@ button:disabled {
   .auth-panel h1,
   .course-summary h1 {
     font-size: 2.3rem;
+  }
+
+  .week-pagination {
+    padding: 12px;
+  }
+
+  .week-pagination-list {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .week-pagination-button {
+    flex: 0 0 96px;
   }
 
   .material-grid,

@@ -32,9 +32,17 @@ export default function CourseDashboard({
   const [fullName, setFullName] = useState(profile?.full_name || "");
   const [editingName, setEditingName] = useState(!profile?.full_name);
   const [activeSlide, setActiveSlide] = useState(0);
-  const openWeeks = courseWeeks.filter(
-    (week) => getWeekAccess(week, enrollment, attempts, activitySubmissions).unlocked
-  );
+  const [activeWeekNumber, setActiveWeekNumber] = useState(courseWeeks[0]?.weekNumber || 1);
+  const weekAccessList = courseWeeks.map((week) => ({
+    week,
+    access: getWeekAccess(week, enrollment, attempts, activitySubmissions),
+  }));
+  const openWeeks = weekAccessList.filter(({ access }) => access.unlocked);
+  const activeWeekRecord =
+    weekAccessList.find(({ week }) => week.weekNumber === activeWeekNumber) ||
+    weekAccessList[0];
+  const activeWeek = activeWeekRecord?.week;
+  const activeWeekAccess = activeWeekRecord?.access;
 
   useEffect(() => {
     setFullName(profile?.full_name || "");
@@ -200,17 +208,54 @@ export default function CourseDashboard({
       </section>
 
       <div className="content-layout">
-        <section className="weeks-grid" aria-label="Weekly lessons">
-          {courseWeeks.map((week) => (
+        <section className="week-pagination" aria-labelledby="week-pagination-title">
+          <div className="week-pagination-heading">
+            <div>
+              <p className="eyebrow">Course weeks</p>
+              <h2 id="week-pagination-title">Choose a week</h2>
+            </div>
+            <span className="week-pagination-count">
+              Week {activeWeek?.weekNumber || 1} of {courseWeeks.length}
+            </span>
+          </div>
+
+          <div className="week-pagination-list" role="list">
+            {weekAccessList.map(({ week, access }) => {
+              const isSelected = week.weekNumber === activeWeek?.weekNumber;
+
+              return (
+                <button
+                  key={week.id}
+                  type="button"
+                  className={`week-pagination-button ${access.unlocked ? "is-open" : "is-locked"} ${
+                    isSelected ? "is-selected" : ""
+                  }`}
+                  aria-current={isSelected ? "page" : undefined}
+                  title={access.unlocked ? `Open Week ${week.weekNumber}` : access.reasons.join(", ")}
+                  onClick={() => setActiveWeekNumber(week.weekNumber)}
+                >
+                  <span className="week-pagination-number">{week.weekNumber}</span>
+                  <span className="week-pagination-label">Week {week.weekNumber}</span>
+                  <span className="week-pagination-status">
+                    {access.unlocked ? "Open" : "Locked"}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="weeks-grid" aria-label="Selected weekly lesson">
+          {activeWeek && activeWeekAccess ? (
             <WeekCard
-              key={week.id}
-              week={week}
-              access={getWeekAccess(week, enrollment, attempts, activitySubmissions)}
+              key={activeWeek.id}
+              week={activeWeek}
+              access={activeWeekAccess}
               attempts={attempts}
               activitySubmission={activitySubmissions.find(
-                (submission) => submission.weekNumber === week.weekNumber
+                (submission) => submission.weekNumber === activeWeek.weekNumber
               )}
-              activity={courseActivities[week.weekNumber]}
+              activity={courseActivities[activeWeek.weekNumber]}
               user={user}
               demoMode={demoMode}
               onOpenMaterial={onOpenMaterial}
@@ -219,7 +264,7 @@ export default function CourseDashboard({
               onNotice={onNotice}
               onOpenActivity={onOpenActivity}
             />
-          ))}
+          ) : null}
         </section>
       </div>
     </main>
