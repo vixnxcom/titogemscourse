@@ -1,11 +1,8 @@
-import { FileText, Lock, PlayCircle } from "lucide-react";
+import { FileText, Lock } from "lucide-react";
 import ActivitySubmission from "./ActivitySubmission";
+import VideoLessonCard from "./VideoLessonCard";
 import { hasPassedWeek } from "../lib/access";
-
-const iconByType = {
-  pdf: FileText,
-  video: PlayCircle,
-};
+import { courseVideos } from "../lib/courseVideos";
 
 export default function WeekCard({
   week,
@@ -44,8 +41,9 @@ export default function WeekCard({
       <p>{week.summary}</p>
 
       <div className="material-grid">
-        {week.materials.map((material) => {
-          const Icon = iconByType[material.type] || FileText;
+        {week.materials
+          .filter((material) => material.type === "pdf")
+          .map((material) => {
           return (
             <button
               key={material.id}
@@ -55,12 +53,18 @@ export default function WeekCard({
               title={access.unlocked ? material.title : access.reasons.join(", ")}
               onClick={() => onOpenMaterial(week, material)}
             >
-              <Icon size={18} aria-hidden="true" />
-              <span>{material.type === "pdf" ? "PDF" : "Video"}</span>
+              <FileText size={18} aria-hidden="true" />
+              <span>PDF</span>
             </button>
           );
-        })}
+          })}
       </div>
+
+      <VideoLessonCard
+        week={week}
+        lessons={courseVideos[week.weekNumber]}
+        access={access}
+      />
 
       <div className="week-footer">
         <button

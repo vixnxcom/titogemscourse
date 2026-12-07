@@ -125,73 +125,83 @@ export default function ActivitySubmission({
 
   return (
     <section className="activity-panel" aria-labelledby={`activity-title-${week.weekNumber}`}>
-      <div className="activity-heading">
-        <FileUp size={20} aria-hidden="true" />
-        <div>
-          <h4 id={`activity-title-${week.weekNumber}`}>Weekly activity</h4>
-          <p>Download and complete the activity file outside the platform, then upload your completed activity document here for submission.</p>
-        </div>
+      <div className="activity-card-media">
+        <img
+          src="/activity-card-thumbnail.jpg"
+          alt="Writing, reading, and creative work materials"
+        />
       </div>
 
-      {activity ? (
-        <button
-          type="button"
-          className="activity-instructions-button"
-          onClick={() => onOpenActivity(week)}
-        >
-          <BookOpen size={17} aria-hidden="true" />
-          <span>View activity instructions</span>
-          <ArrowRight size={17} aria-hidden="true" />
-        </button>
-      ) : null}
-
-      {submission ? (
-        <div className="activity-status">
-          <CheckCircle2 size={17} aria-hidden="true" />
-          <span>
-            Submitted: <strong>{submission.originalFilename}</strong>
-            {submission.updatedAt ? ` on ${formatDate(submission.updatedAt)}` : ""}
-          </span>
-          <span className={`activity-email-status ${submission.emailStatus}`}>
-            <Mail size={14} aria-hidden="true" />
-            {submission.emailStatus === "sent"
-              ? "Emailed"
-              : submission.emailStatus === "skipped"
-                ? "Email pending"
-                : submission.emailStatus === "failed"
-                  ? "Email failed"
-                  : "Sending"}
-          </span>
+      <div className="activity-card-body">
+        <div className="activity-heading">
+          <FileUp size={20} aria-hidden="true" />
+          <div>
+            <p className="activity-card-kicker">Activity · Week {week.weekNumber}</p>
+            <h4 id={`activity-title-${week.weekNumber}`}>Weekly activity</h4>
+            <p>Complete the activity outside the platform, then upload your document here.</p>
+          </div>
         </div>
-      ) : null}
 
-      <form className="activity-form" onSubmit={submitActivity}>
-        <label className="activity-file-picker">
-          <FileUp size={17} aria-hidden="true" />
-          <span>{selectedFile?.name || "Choose activity document"}</span>
-          <input
-            type="file"
-            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
-            onChange={chooseFile}
-            disabled={!access.unlocked || uploading}
-          />
-        </label>
-        <button
-          type="submit"
-          className="secondary-button activity-submit-button"
-          disabled={!access.unlocked || uploading}
-        >
-          {uploading ? (
-            <LoaderCircle className="spin-icon" size={17} aria-hidden="true" />
-          ) : submission ? (
-            <RefreshCw size={17} aria-hidden="true" />
-          ) : (
+        {activity ? (
+          <button
+            type="button"
+            className="activity-instructions-button"
+            onClick={() => onOpenActivity(week)}
+          >
+            <BookOpen size={17} aria-hidden="true" />
+            <span>View activity instructions</span>
+            <ArrowRight size={17} aria-hidden="true" />
+          </button>
+        ) : null}
+
+        {submission ? (
+          <div className="activity-status">
+            <CheckCircle2 size={17} aria-hidden="true" />
+            <span>
+              Submitted: <strong>{submission.originalFilename}</strong>
+              {submission.updatedAt ? ` on ${formatDate(submission.updatedAt)}` : ""}
+            </span>
+            <span className={`activity-email-status ${submission.emailStatus}`}>
+              <Mail size={14} aria-hidden="true" />
+              {submission.emailStatus === "sent"
+                ? "Emailed"
+                : submission.emailStatus === "skipped"
+                  ? "Email pending"
+                  : submission.emailStatus === "failed"
+                    ? "Email failed"
+                    : "Sending"}
+            </span>
+          </div>
+        ) : null}
+
+        <form className="activity-form" onSubmit={submitActivity}>
+          <label className="activity-file-picker">
             <FileUp size={17} aria-hidden="true" />
-          )}
-          {uploading ? "Submitting" : submission ? "Submit replacement" : "Submit activity"}
-        </button>
-      </form>
-      <small className="activity-help">PDF, Word, JPG, or PNG · maximum 20 MB</small>
+            <span>{selectedFile?.name || "Choose activity document"}</span>
+            <input
+              type="file"
+              accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+              onChange={chooseFile}
+              disabled={!access.unlocked || uploading}
+            />
+          </label>
+          <button
+            type="submit"
+            className="secondary-button activity-submit-button"
+            disabled={!access.unlocked || uploading}
+          >
+            {uploading ? (
+              <LoaderCircle className="spin-icon" size={17} aria-hidden="true" />
+            ) : submission ? (
+              <RefreshCw size={17} aria-hidden="true" />
+            ) : (
+              <FileUp size={17} aria-hidden="true" />
+            )}
+            {uploading ? "Submitting" : submission ? "Submit replacement" : "Submit activity"}
+          </button>
+        </form>
+        <small className="activity-help">PDF, Word, JPG, or PNG · maximum 20 MB</small>
+      </div>
     </section>
   );
 }
