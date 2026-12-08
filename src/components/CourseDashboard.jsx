@@ -6,7 +6,14 @@ import { getCourseProgress, getWeekAccess } from "../lib/access";
 import { getCourseGrade, getCumulativeScore } from "../lib/quizScoring";
 import WeekCard from "./WeekCard";
 
-const dashboardSlides = Array.from({ length: 7 }, (_, index) => `/slide${index + 1}.jpg`);
+const dashboardSlides = [
+  "/slide2.jpg",
+  "/slide3.jpg",
+  "/slide4.jpg",
+  "/slide5.jpg",
+  "/slide6.jpg",
+  "/slide7.jpg",
+];
 
 export default function CourseDashboard({
   user,

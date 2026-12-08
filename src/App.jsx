@@ -3,6 +3,7 @@ import { AlertCircle } from "lucide-react";
 import AuthPanel from "./components/AuthPanel";
 import CourseDashboard from "./components/CourseDashboard";
 import ActivityPage from "./components/ActivityPage";
+import LandingPage from "./components/LandingPage";
 import PaymentPanel from "./components/PaymentPanel";
 import PasswordResetPanel from "./components/PasswordResetPanel";
 import QuizPanel from "./components/QuizPanel";
@@ -40,8 +41,14 @@ export default function App() {
   const [activeQuiz, setActiveQuiz] = useState(null);
   const [quizNeedsRefresh, setQuizNeedsRefresh] = useState(false);
   const [showWelcome, setShowWelcome] = useState(false);
+  const [showLanding, setShowLanding] = useState(false);
   const [activeActivityWeek, setActiveActivityWeek] = useState(null);
   const [activeMaterial, setActiveMaterial] = useState(null);
+
+  useEffect(() => {
+    if (auth.loading) return;
+    setShowLanding(!auth.user);
+  }, [auth.loading, auth.user?.id]);
 
   useEffect(() => {
     if (!auth.user || course.demoMode) {
@@ -162,21 +169,25 @@ export default function App() {
     );
   }
 
-  const showAuth = !course.demoMode && !auth.user;
+  const showAuth = !course.demoMode && !auth.user && !showLanding;
   const showPasswordReset = Boolean(auth.passwordRecovery);
-  const showWelcomeScreen = !showAuth && showWelcome;
+  const showWelcomeScreen = !showLanding && !showAuth && showWelcome;
   const activityWeek = courseWeeks.find((week) => week.weekNumber === activeActivityWeek);
   const showActivityScreen = Boolean(
-    !showAuth &&
+    !showLanding &&
+      !showAuth &&
       activityWeek &&
       (course.demoMode || course.enrollment)
   );
   const showPdfScreen = Boolean(
-    !showAuth &&
+    !showLanding &&
+      !showAuth &&
       activeMaterial &&
       (course.demoMode || course.enrollment)
   );
-  const shellClassName = showAuth || showPasswordReset
+  const shellClassName = showLanding
+    ? "app-shell landing-shell"
+    : showAuth || showPasswordReset
     ? "app-shell welcome-shell bg-welcome"
     : showWelcomeScreen
       ? "app-shell portal-shell journey-shell"
@@ -188,7 +199,7 @@ export default function App() {
 
   return (
     <div className={shellClassName}>
-      {!showWelcomeScreen && !showActivityScreen && notice ? (
+      {!showLanding && !showWelcomeScreen && !showActivityScreen && notice ? (
         <div className="notice" role="status">
           <AlertCircle size={18} aria-hidden="true" />
           <span>{notice}</span>
@@ -198,14 +209,16 @@ export default function App() {
         </div>
       ) : null}
 
-      {!showWelcomeScreen && !showActivityScreen && !notice && course.error ? (
+      {!showLanding && !showWelcomeScreen && !showActivityScreen && !notice && course.error ? (
         <div className="notice" role="alert">
           <AlertCircle size={18} aria-hidden="true" />
           <span>{course.error}</span>
         </div>
       ) : null}
 
-      {showPasswordReset ? (
+      {showLanding ? (
+        <LandingPage onGetStarted={() => setShowLanding(false)} />
+      ) : showPasswordReset ? (
         <PasswordResetPanel
           onUpdatePassword={auth.updatePassword}
           onComplete={auth.finishPasswordRecovery}
