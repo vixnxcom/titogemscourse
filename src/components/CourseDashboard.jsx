@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { LogOut, Pencil, RefreshCw, Save, UserRound } from "lucide-react";
+import { LogOut, Mail, Pencil, RefreshCw, Save, UserRound } from "lucide-react";
 import { courseWeeks } from "../lib/coursePlan";
 import { courseActivities } from "../lib/courseActivities";
 import { getCourseProgress, getWeekAccess } from "../lib/access";
@@ -43,6 +43,13 @@ export default function CourseDashboard({
     weekAccessList[0];
   const activeWeek = activeWeekRecord?.week;
   const activeWeekAccess = activeWeekRecord?.access;
+  const studentDisplayName =
+    profile?.full_name?.trim() || user?.email?.split("@")[0] || "Student";
+  const welcomeDate = new Intl.DateTimeFormat("en-US", {
+    month: "long",
+    day: "numeric",
+    weekday: "long",
+  }).format(new Date());
 
   useEffect(() => {
     setFullName(profile?.full_name || "");
@@ -78,6 +85,19 @@ export default function CourseDashboard({
 
   return (
     <main className="dashboard-shell ">
+      <section className="dashboard-welcome-banner" aria-labelledby="dashboard-welcome-title">
+        <div className="dashboard-welcome-copy">
+          <p className="dashboard-welcome-date">{welcomeDate}</p>
+          <h2 id="dashboard-welcome-title">Welcome, {studentDisplayName}!</h2>
+          <p className="dashboard-welcome-progress">
+            You've finished {progress.percent}% of your weekly quiz goal!
+          </p>
+        </div>
+        <div className="dashboard-welcome-art" aria-hidden="true">
+          <img src="/dashboard-welcome-art.png" alt="" />
+        </div>
+      </section>
+
       <section className="course-header">
         <div
           className="course-cover"
@@ -116,20 +136,16 @@ export default function CourseDashboard({
         </div>
       </section>
 
-      <section className="student-summary metric" aria-label="Student identity">
-        <span className="metric-emoji" aria-hidden="true">🧑‍🎓</span>
-        <span>Student</span>
-        <strong>{profile?.full_name || user?.email || "Preview"}</strong>
-        <small>{profile?.full_name ? user?.email : "Add your name below"}</small>
-      </section>
-
       {!demoMode && user ? (
         <section className="profile-panel" aria-labelledby="student-details-title">
           <div className="panel-heading">
-            <UserRound size={18} aria-hidden="true" />
+            <span className="panel-emoji" aria-hidden="true">🧑‍🎓</span>
             <div>
               <h2 id="student-details-title">Student details</h2>
-              <p>Add your name once so the course team can identify your activity uploads and results.</p>
+              <p className="student-email">
+                <Mail size={14} aria-hidden="true" />
+                <span>{user.email}</span>
+              </p>
             </div>
           </div>
           <form className="profile-form" onSubmit={saveStudentName}>
@@ -147,19 +163,19 @@ export default function CourseDashboard({
                     autoComplete="name"
                     disabled={!editingName}
                   />
+                  {!editingName ? (
+                    <button
+                      type="button"
+                      className="icon-button profile-edit-button"
+                      onClick={() => setEditingName(true)}
+                      title="Edit student name"
+                      aria-label="Edit student name"
+                    >
+                      <Pencil size={17} aria-hidden="true" />
+                      <span>Edit</span>
+                    </button>
+                  ) : null}
                 </div>
-                {!editingName ? (
-                  <button
-                    type="button"
-                    className="icon-button profile-edit-button"
-                    onClick={() => setEditingName(true)}
-                    title="Edit student name"
-                    aria-label="Edit student name"
-                  >
-                    <Pencil size={17} aria-hidden="true" />
-                    <span>Edit</span>
-                  </button>
-                ) : null}
               </div>
             </div>
             {editingName ? (

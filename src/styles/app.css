@@ -337,6 +337,46 @@ button:disabled {
   padding: 24px;
 }
 
+.auth-recovery-link {
+  justify-self: center;
+  padding: 2px 4px;
+  border: 0;
+  color: #0603a0;
+  background: transparent;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.auth-recovery-link:hover,
+.auth-recovery-link:focus-visible {
+  color: #025e1c;
+  text-decoration: underline;
+}
+
+.password-reset-success {
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.password-reset-success svg {
+  color: #0f5f4d;
+}
+
+.password-reset-success h2,
+.password-reset-success p {
+  margin: 0;
+}
+
+.password-reset-success h2 {
+  color: #17211d;
+}
+
+.password-reset-success p {
+  color: #60716a;
+  line-height: 1.55;
+}
+
 .welcome-shell .auth-form {
   background: rgba(255, 255, 255, 0.96);
 }
@@ -495,6 +535,75 @@ button:disabled {
   gap: 22px;
 }
 
+.dashboard-welcome-banner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 0.42fr);
+  min-height: 166px;
+  overflow: hidden;
+  border: 1px solid rgba(162, 255, 157, 0.2);
+  border-radius: 8px;
+  background: linear-gradient(112deg, #02013a 0%, #0603a0 56%, #0f5f4d 100%);
+  box-shadow: 0 16px 30px rgba(6, 3, 160, 0.2);
+}
+
+.dashboard-welcome-copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 24px 28px;
+}
+
+.dashboard-welcome-date,
+.dashboard-welcome-progress {
+  margin: 0;
+  color: #d9f7dc;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.dashboard-welcome-date {
+  color: #a2ff9d;
+  font-weight: 800;
+}
+
+.dashboard-welcome-copy h2 {
+  max-width: 720px;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: #fff;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: 0;
+  text-shadow: 0 3px 7px rgba(0, 0, 0, 0.42);
+}
+
+.dashboard-welcome-progress {
+  font-weight: 700;
+}
+
+.dashboard-welcome-art {
+  position: relative;
+  min-width: 0;
+  min-height: 166px;
+  background: transparent;
+}
+
+.dashboard-welcome-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 8px 16px 0 0;
+  object-fit: contain;
+  object-position: right bottom;
+  opacity: 1;
+}
+
 .course-header {
   display: grid;
   grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.08fr);
@@ -647,6 +756,17 @@ button:disabled {
   color: #0f5f4d;
 }
 
+.profile-panel .panel-heading .panel-emoji {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
 .profile-panel .panel-heading > div {
   display: grid;
   gap: 4px;
@@ -663,6 +783,15 @@ button:disabled {
   color: #60716a;
   font-size: 0.82rem;
   line-height: 1.5;
+}
+
+.profile-panel .panel-heading .student-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #60716a;
+  font-size: 0.82rem;
+  font-weight: 700;
 }
 
 .profile-form {
@@ -695,14 +824,19 @@ button:disabled {
 }
 
 .profile-edit-button {
+  align-self: stretch;
+  flex: 0 0 auto;
   width: auto;
-  min-height: 28px;
-  padding: 4px 7px;
+  min-height: 0;
+  padding: 0 8px;
   border: 0;
+  border-left: 1px solid #d8e0da;
+  border-top-right-radius: 7px;
+  border-bottom-right-radius: 7px;
   color: #89958e;
-  background: none;
+  background: rgba(15, 95, 77, 0.035);
   box-shadow: none;
-  margin-top: 0;
+  margin: 0;
   font-size: 0.8rem;
   font-weight: 800;
 }
@@ -710,7 +844,7 @@ button:disabled {
 .profile-edit-button:hover,
 .profile-edit-button:focus-visible {
   color: #025e1c;
-  border: 0;
+  border-left-color: #b8daba;
   background: rgba(2, 94, 28, 0.08);
   box-shadow: none;
 }
@@ -2186,8 +2320,10 @@ button:disabled {
 }
 
 .icon-button {
-  width: 42px;
-  padding: 0;
+  width: 36px;
+  padding-left: 4px;
+  margin-left: 4px;
+  
   color: #34443d;
   border-color: #dfd9c7;
   background: #fff;
@@ -2195,7 +2331,19 @@ button:disabled {
 
 .profile-edit-button {
   border-color: transparent;
-  background: transparent;
+  border-left-color: #d8e0da;
+  background: rgba(15, 95, 77, 0.035);
+}
+
+.input-row .profile-edit-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 72px;
+  min-height: 40px;
+  margin-left: 0;
+  padding: 0 9px;
+  white-space: nowrap;
 }
 
 .question-list {
@@ -2420,6 +2568,24 @@ button:disabled {
   .auth-panel h1,
   .course-summary h1 {
     font-size: 2.3rem;
+  }
+
+  .dashboard-welcome-banner {
+    grid-template-columns: minmax(0, 1fr) 92px;
+    min-height: 148px;
+  }
+
+  .dashboard-welcome-copy {
+    padding: 20px 16px;
+  }
+
+  .dashboard-welcome-copy h2 {
+    font-size: 1.55rem;
+  }
+
+  .dashboard-welcome-date,
+  .dashboard-welcome-progress {
+    font-size: 0.74rem;
   }
 
   .week-pagination {

@@ -4,6 +4,7 @@ import AuthPanel from "./components/AuthPanel";
 import CourseDashboard from "./components/CourseDashboard";
 import ActivityPage from "./components/ActivityPage";
 import PaymentPanel from "./components/PaymentPanel";
+import PasswordResetPanel from "./components/PasswordResetPanel";
 import QuizPanel from "./components/QuizPanel";
 import WelcomeScreen from "./components/WelcomeScreen";
 import { courseWeeks } from "./lib/coursePlan";
@@ -162,6 +163,7 @@ export default function App() {
   }
 
   const showAuth = !course.demoMode && !auth.user;
+  const showPasswordReset = Boolean(auth.passwordRecovery);
   const showWelcomeScreen = !showAuth && showWelcome;
   const activityWeek = courseWeeks.find((week) => week.weekNumber === activeActivityWeek);
   const showActivityScreen = Boolean(
@@ -174,7 +176,7 @@ export default function App() {
       activeMaterial &&
       (course.demoMode || course.enrollment)
   );
-  const shellClassName = showAuth
+  const shellClassName = showAuth || showPasswordReset
     ? "app-shell welcome-shell bg-welcome"
     : showWelcomeScreen
       ? "app-shell portal-shell journey-shell"
@@ -203,7 +205,12 @@ export default function App() {
         </div>
       ) : null}
 
-      {showWelcomeScreen ? (
+      {showPasswordReset ? (
+        <PasswordResetPanel
+          onUpdatePassword={auth.updatePassword}
+          onComplete={auth.finishPasswordRecovery}
+        />
+      ) : showWelcomeScreen ? (
         <WelcomeScreen onContinue={() => setShowWelcome(false)} />
       ) : showActivityScreen ? (
         <ActivityPage
@@ -224,7 +231,11 @@ export default function App() {
       ) : (
         <>
           {showAuth ? (
-            <AuthPanel onSubmit={auth.submitAuth} message={auth.authMessage} />
+            <AuthPanel
+              onSubmit={auth.submitAuth}
+              onRequestPasswordReset={auth.requestPasswordReset}
+              message={auth.authMessage}
+            />
           ) : null}
 
           {!course.demoMode && auth.user && !course.enrollment ? (

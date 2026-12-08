@@ -5,6 +5,7 @@ export function useSupabaseSession() {
   const [session, setSession] = useState(null);
   const [loading, setLoading] = useState(hasSupabaseConfig);
   const [authMessage, setAuthMessage] = useState("");
+  const [passwordRecovery, setPasswordRecovery] = useState(false);
 
   useEffect(() => {
     if (!hasSupabaseConfig) {
@@ -21,8 +22,14 @@ export function useSupabaseSession() {
     });
 
     const { data: listener } = supabase.auth.onAuthStateChange(
-      (_event, nextSession) => {
+      (event, nextSession) => {
         setSession(nextSession);
+        if (event === "PASSWORD_RECOVERY") {
+          setPasswordRecovery(true);
+        }
+        if (event === "SIGNED_OUT") {
+          setPasswordRecovery(false);
+        }
       }
     );
 
@@ -87,6 +94,35 @@ export function useSupabaseSession() {
           await supabase.auth.signOut();
         }
       },
+      async requestPasswordReset(email) {
+        if (!hasSupabaseConfig) {
+          setAuthMessage("Supabase is not configured yet. The app is in demo mode.");
+          return;
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
+        const { error } = await supabase.auth.resetPasswordForEmail(normalizedEmail, {
+          redirectTo: AUTH_REDIRECT_URL,
+        });
+
+        if (error) {
+          setAuthMessage(error.message);
+          return;
+        }
+
+        setAuthMessage("Check your email for a password reset link.");
+      },
+      async updatePassword(password) {
+        if (!hasSupabaseConfig) {
+          return { error: new Error("Supabase is not configured yet.") };
+        }
+
+        const { error } = await supabase.auth.updateUser({ password });
+        return { error };
+      },
+      finishPasswordRecovery() {
+        setPasswordRecovery(false);
+      },
       clearAuthMessage() {
         setAuthMessage("");
       },
@@ -99,6 +135,7 @@ export function useSupabaseSession() {
     user,
     loading,
     authMessage,
+    passwordRecovery,
     hasSupabaseConfig,
     ...actions,
   };

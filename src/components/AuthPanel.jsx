@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Lock, LogIn, Mail, UserPlus, UserRound } from "lucide-react";
+import { KeyRound, Lock, LogIn, Mail, UserPlus, UserRound } from "lucide-react";
 
-export default function AuthPanel({ onSubmit, message }) {
+export default function AuthPanel({ onSubmit, onRequestPasswordReset, message }) {
   const [mode, setMode] = useState("signIn");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -10,10 +10,23 @@ export default function AuthPanel({ onSubmit, message }) {
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
   const isSignUp = mode === "signUp";
+  const isForgotPassword = mode === "forgotPassword";
 
   async function handleSubmit(event) {
     event.preventDefault();
     setFormError("");
+
+    if (!email.trim()) {
+      setFormError("Enter your email address first.");
+      return;
+    }
+
+    if (isForgotPassword) {
+      setSubmitting(true);
+      await onRequestPasswordReset(email);
+      setSubmitting(false);
+      return;
+    }
 
     if (password.length < 6) {
       setFormError("Password must be at least 6 characters.");
@@ -109,19 +122,23 @@ export default function AuthPanel({ onSubmit, message }) {
           />
         </div>
 
-        <label htmlFor="password">Password</label>
-        <div className="input-row">
-          <Lock size={18} aria-hidden="true" />
-          <input
-            id="password"
-            type="password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            placeholder="Minimum 6 characters"
-            autoComplete={isSignUp ? "new-password" : "current-password"}
-            required
-          />
-        </div>
+        {!isForgotPassword ? (
+          <>
+            <label htmlFor="password">Password</label>
+            <div className="input-row">
+              <Lock size={18} aria-hidden="true" />
+              <input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                placeholder="Minimum 6 characters"
+                autoComplete={isSignUp ? "new-password" : "current-password"}
+                required
+              />
+            </div>
+          </>
+        ) : null}
 
         {isSignUp ? (
           <>
@@ -142,9 +159,30 @@ export default function AuthPanel({ onSubmit, message }) {
         ) : null}
 
         <button className="primary-button" type="submit" disabled={submitting}>
-          {isSignUp ? <UserPlus size={18} aria-hidden="true" /> : <LogIn size={18} aria-hidden="true" />}
-          {submitting ? "Please wait" : isSignUp ? "Create account" : "Sign in"}
+          {isForgotPassword ? (
+            <KeyRound size={18} aria-hidden="true" />
+          ) : isSignUp ? (
+            <UserPlus size={18} aria-hidden="true" />
+          ) : (
+            <LogIn size={18} aria-hidden="true" />
+          )}
+          {submitting
+            ? "Please wait"
+            : isForgotPassword
+              ? "Send reset link"
+              : isSignUp
+                ? "Create account"
+                : "Sign in"}
         </button>
+        {!isSignUp ? (
+          <button
+            type="button"
+            className="auth-recovery-link"
+            onClick={() => switchMode(isForgotPassword ? "signIn" : "forgotPassword")}
+          >
+            {isForgotPassword ? "Back to sign in" : "Forgot password?"}
+          </button>
+        ) : null}
         {formError ? <p className="form-message error">{formError}</p> : null}
         {message ? <p className="form-message">{message}</p> : null}
       </form>
