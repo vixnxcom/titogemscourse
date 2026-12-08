@@ -268,7 +268,7 @@ button:disabled {
 
 .landing-eyebrow {
   margin: 0;
-  color: #0f5f4d;
+  color: #008f64;
   font-size: 0.76rem;
   font-weight: 900;
   letter-spacing: 0.05em;
@@ -1515,8 +1515,7 @@ button:disabled {
   padding: 0 8px;
   border: 0;
   border-left: 1px solid #d8e0da;
-  border-top-right-radius: 7px;
-  border-bottom-right-radius: 7px;
+  border-radius: 0;
   color: #89958e;
   background: rgba(15, 95, 77, 0.035);
   box-shadow: none;
@@ -3023,17 +3022,6 @@ button:disabled {
   background: rgba(15, 95, 77, 0.035);
 }
 
-.input-row .profile-edit-button {
-  display: inline-flex;
-  flex: 0 0 auto;
-  width: auto;
-  min-width: 72px;
-  min-height: 40px;
-  margin-left: 0;
-  padding: 0 9px;
-  white-space: nowrap;
-}
-
 .question-list {
   display: grid;
   gap: 30px;
@@ -3341,4 +3329,27 @@ button:disabled {
     padding: 24px 16px;
     box-shadow: none;
   }
+}
+
+.landing-eyebrow,
+.eyebrow,
+.eyebroww {
+  text-shadow: none !important;
+}
+
+.course-summary .eyebrow,
+.journey-welcome .eyebrow,
+.landing-cta .landing-eyebrow,
+.video-lessons .video-lessons-heading .eyebrow {
+  color: #008f64;
+  text-shadow: none !important;
+}
+
+.video-lessons:not(.video-lessons-locked) .video-lessons-heading .eyebrow {
+  color: #0603a0;
+}
+
+.video-lessons-locked .video-lessons-heading .eyebrow {
+  color: #4f7f5d;
+  text-shadow: none !important;
 }
