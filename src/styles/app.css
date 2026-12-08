@@ -3304,3 +3304,10 @@ button:disabled {
     line-height: 1.7;
   }
 }
+
+@media (max-width: 680px) {
+  .payment-panel {
+    padding: 24px 16px;
+    box-shadow: none;
+  }
+}
