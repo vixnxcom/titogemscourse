@@ -1576,6 +1576,10 @@ button:disabled {
   gap: 3px;
 }
 
+.week-pagination-eyebrow {
+  align-self: start;
+}
+
 .week-pagination-heading h2 {
   margin: 0;
   color: #17211d;

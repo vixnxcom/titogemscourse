@@ -234,7 +234,7 @@ export default function CourseDashboard({
         <section className="week-pagination" aria-labelledby="week-pagination-title">
           <div className="week-pagination-heading">
             <div>
-              <p className="eyebrow">Course weeks</p>
+              <p className="eyebrow week-pagination-eyebrow">Course weeks</p>
               <h2 id="week-pagination-title">Choose a week</h2>
             </div>
             <span className="week-pagination-count">
