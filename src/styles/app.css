@@ -1069,6 +1069,7 @@ button:disabled {
   min-height: auto;
   grid-template-columns: 1fr;
   padding: 28px;
+  border: 0;
   background: #fff;
 }
 
