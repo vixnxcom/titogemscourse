@@ -57,16 +57,18 @@ export default function App() {
     }
 
     const welcomeKey = `${WELCOME_SEEN_KEY}:${auth.user.id}`;
+    const navigationEntry = window.performance?.getEntriesByType?.("navigation")?.[0];
+    const isBrowserRefresh = navigationEntry?.type === "reload";
     let seen = false;
 
     try {
       seen = sessionStorage.getItem(welcomeKey) === "1";
-      if (!seen) sessionStorage.setItem(welcomeKey, "1");
+      if (!seen || isBrowserRefresh) sessionStorage.setItem(welcomeKey, "1");
     } catch {
       // Keep the welcome screen working if browser storage is unavailable.
     }
 
-    setShowWelcome(!seen);
+    setShowWelcome(!seen || isBrowserRefresh);
   }, [auth.user?.id, course.demoMode]);
 
   useEffect(() => {
@@ -158,6 +160,20 @@ export default function App() {
 
   function closeMaterial() {
     setActiveMaterial(null);
+  }
+
+  function handleDashboardRefresh() {
+    if (auth.user && !course.demoMode) {
+      try {
+        sessionStorage.removeItem(`${WELCOME_SEEN_KEY}:${auth.user.id}`);
+      } catch {
+        // Keep the refresh action working if browser storage is unavailable.
+      }
+
+      setShowWelcome(true);
+    }
+
+    course.refresh();
   }
 
   if (auth.loading || course.loading) {
@@ -275,7 +291,7 @@ export default function App() {
             onNotice={setNotice}
               onSaveFullName={studentProfile.saveFullName}
               onOpenActivity={openActivity}
-              onRefresh={course.refresh}
+              onRefresh={handleDashboardRefresh}
               onSignOut={auth.signOut}
             />
           )}
