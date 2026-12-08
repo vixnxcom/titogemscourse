@@ -964,11 +964,38 @@ button:disabled {
 }
 .eyebroww {
   margin: 0;
-  color:#E0E7FF ;
+  color: #365bb1;
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0;
   text-transform: uppercase;
+}
+
+.landing-eyebrow,
+.eyebrow,
+.eyebroww {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: 100%;
+  padding: 5px 9px;
+  overflow: hidden;
+  border: 1px solid #d8e5ff;
+  border-radius: 6px;
+  background: #eff5ff;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.landing-eyebrow::before,
+.eyebrow::before,
+.eyebroww::before {
+  flex: 0 0 auto;
+  color: #5274c5;
+  content: "✦";
+  font-size: 0.82rem;
+  line-height: 1;
 }
 
 .muted {
