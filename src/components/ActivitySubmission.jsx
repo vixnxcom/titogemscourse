@@ -128,7 +128,7 @@ export default function ActivitySubmission({
       {access.unlocked ? (
         <div className="activity-card-media">
           <img
-            src="/activity-card-thumbnail.jpg"
+            src="/activity-card-thumbnail.png"
             alt="Writing, reading, and creative work materials"
           />
         </div>

@@ -1395,17 +1395,35 @@ button:disabled {
 }
 
 .metric {
+  position: relative;
   min-height: 96px;
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: start;
   gap: 8px 10px;
   padding: 16px;
-  border: 1px solid #e0dac8;
+  border: 1px solid #e5e9ef;
+  border-top-width: 3px;
   border-radius: 8px;
-  background: #f1f1f1;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(24, 39, 58, 0.08);
 }
 
+.metric:nth-child(1) {
+  border-top-color: #2f80ed;
+}
+
+.metric:nth-child(2) {
+  border-top-color: #34a853;
+}
+
+.metric:nth-child(3) {
+  border-top-color: #f2994a;
+}
+
+.metric:nth-child(4) {
+  border-top-color: #7c4dff;
+}
 
 .metric span {
   color: #60716a;
@@ -1417,11 +1435,32 @@ button:disabled {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
+  padding: 4px;
+  border-radius: 50%;
+  border: 2px solid #dce4ef;
   color: initial;
-  font-size: 1.55rem;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(26, 37, 31, 0.08);
+  font-size: 1.35rem;
   line-height: 1;
+}
+
+.metric:nth-child(1) .metric-emoji {
+  border-color: #2f80ed;
+}
+
+.metric:nth-child(2) .metric-emoji {
+  border-color: #34a853;
+}
+
+.metric:nth-child(3) .metric-emoji {
+  border-color: #f2994a;
+}
+
+.metric:nth-child(4) .metric-emoji {
+  border-color: #7c4dff;
 }
 
 .metric strong {
