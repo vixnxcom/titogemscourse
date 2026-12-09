@@ -83,6 +83,31 @@ export default function App() {
     return () => window.removeEventListener("popstate", syncActivityRoute);
   }, []);
 
+  useEffect(() => {
+    function resetScrollPosition() {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      document.querySelector(".modal-backdrop")?.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      document.querySelector(".quiz-modal")?.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      document.querySelector(".pdf-file-viewer")?.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }
+
+    resetScrollPosition();
+    const frameId = window.requestAnimationFrame(resetScrollPosition);
+
+    return () => window.cancelAnimationFrame(frameId);
+  }, [
+    activeActivityWeek,
+    activeMaterial,
+    activeQuiz,
+    auth.passwordRecovery,
+    auth.user?.id,
+    course.enrollment,
+    showLanding,
+    showWelcome,
+  ]);
+
   async function openMaterial(week, material) {
     if (course.demoMode) {
       setNotice(`${material.title} is ready for preview. Add real storage URLs in Supabase when you upload the files.`);

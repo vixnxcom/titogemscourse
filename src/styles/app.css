@@ -822,10 +822,27 @@ button:disabled {
 }
 
 .journey-welcome-content {
-  width: min(860px, 100%);
+  display: grid;
+  gap: 28px;
+  width: min(1180px, 100%);
   margin: 0 auto;
   padding-left: 28px;
   border-left: 4px solid #0de405;
+}
+
+.journey-welcome-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(28px, 6vw, 84px);
+  align-items: start;
+}
+
+.journey-welcome-column {
+  min-width: 0;
+}
+
+.journey-welcome-course-info {
+  padding-top: 54px;
 }
 
 .journey-welcome h1 {
@@ -3311,6 +3328,14 @@ button:disabled {
 
   .journey-welcome-content {
     padding-left: 18px;
+  }
+
+  .journey-welcome-row {
+    display: block;
+  }
+
+  .journey-welcome-course-info {
+    padding-top: 0;
   }
 
   .journey-welcome h1 {

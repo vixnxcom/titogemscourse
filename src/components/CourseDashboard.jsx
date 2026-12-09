@@ -66,7 +66,7 @@ export default function CourseDashboard({
   useEffect(() => {
     const slideTimer = window.setInterval(() => {
       setActiveSlide((current) => (current + 1) % dashboardSlides.length);
-    }, 6000);
+    }, 4000);
 
     return () => window.clearInterval(slideTimer);
   }, []);
